@@ -71,6 +71,13 @@ let
   # daemon reads it, so the desktop derivation does not take this patch.
   daemonPatches = [ ./patches/paseo-inject-mcp-flag.patch ];
 
+  # main.ts calls setDesktopName("Paseo.desktop"), which replaces the
+  # CHROME_DESKTOP the Nix wrapper sets. Electron derives the Wayland app_id
+  # from it, so the window would match the hidden `Paseo` entry, and GNOME would
+  # show it apart from a pinned `paseo-desktop` launcher. The patch keeps the
+  # wrapper's value when one is set. Only the desktop app runs main.ts.
+  desktopPatches = [ ./patches/paseo-desktop-name-from-env.patch ];
+
   # The lock without the optional platform binaries for other hosts, which
   # importNpmLock would otherwise fetch and carry in `npmDeps`. See that file
   # for the rule and why it needs no maintenance.
@@ -123,7 +130,7 @@ let
         args
         // {
           npmConfigHook = config.unstablePkgs.importNpmLock.npmConfigHook;
-          patches = (args.patches or [ ]) ++ appPatches;
+          patches = (args.patches or [ ]) ++ appPatches ++ desktopPatches;
         }
       );
   };
