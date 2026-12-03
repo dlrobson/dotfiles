@@ -32,6 +32,12 @@ third is the signal.
 
 ## Comments
 
+A comment says why the code is the way it is: a constraint, an invariant, a
+non-obvious consequence, a rejected alternative stated as a fact. It does not
+restate what the code does; if a reader needs that, rename or extract until
+they don't. A doc comment on a public interface is the exception: it states
+the contract a caller relies on.
+
 A comment explains the code as it stands, to someone who never saw the previous
 version. Do not narrate the edit, or the request that prompted it, or refer to
 code that is gone — "now uses X instead of Y", "this used to fail when…",
