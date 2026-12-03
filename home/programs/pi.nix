@@ -332,6 +332,13 @@ let
     )
     + ")";
 
+  # glamour's dark style with `- ` bullets, the list marker Slack keeps when an
+  # answer is pasted into it.
+  glowStyle = pkgs.runCommand "pi-job-glow-style.json" { nativeBuildInputs = [ pkgs.jq ]; } ''
+    jq '.item.block_prefix = "- "' \
+      ${pkgs.glow.goModules}/github.com/charmbracelet/glamour/styles/dark.json > $out
+  '';
+
   piJob = pkgs.writeShellApplication {
     name = "pi-job";
     runtimeInputs = [
@@ -344,6 +351,7 @@ let
     text = ''
       pi=${piPackage}/bin/pi
       state_root=${lib.escapeShellArg jobsStateRoot}
+      glow_style=${glowStyle}
       jobs=${bashArray (lib.attrNames enabledJobs)}
       declare -A notify=${bashMap (lib.mapAttrs (_: _: "1") notifyJobs)}
       declare -A sessions=${

@@ -1,6 +1,7 @@
 # Body of `pi-job`. pi.nix prepends the job data it reads:
 #   pi          the Pi executable
 #   state_root  the `notify` state directory, one subdirectory per job
+#   glow_style  the glow style answers are rendered with
 #   jobs        every enabled job
 #   notify      jobs with `notify` set, as keys
 #   sessions    job name to session directory, for jobs that keep sessions
@@ -180,7 +181,8 @@ open_session() {
 
 render() {
   if [[ -t 1 ]]; then
-    glow -p -
+    # No wrapping, so a copied bullet stays one line.
+    glow -p -w 0 -s "$glow_style" -
   else
     cat
   fi
