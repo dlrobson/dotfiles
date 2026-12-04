@@ -48,9 +48,9 @@
       },
       "branch": "release-26.05",
       "submodules": false,
-      "revision": "f1e8b1b637b76325a9477713fa84f4a3816bb766",
-      "url": "https://github.com/NixOS/nixpkgs/archive/f1e8b1b637b76325a9477713fa84f4a3816bb766.tar.gz",
-      "hash": "sha256-nAeQaDDPDmy+o5C9v67qfDuG2J3xwRN95XKarlmyNzY="
+      "revision": "f2b1ac2ceff38df959e3090685f6dc9f6def9427",
+      "url": "https://github.com/NixOS/nixpkgs/archive/f2b1ac2ceff38df959e3090685f6dc9f6def9427.tar.gz",
+      "hash": "sha256-BGjGowgeokQHRi4jswjENotuFuc6iw0ke+aLEcPKujw="
     },
     "nixpkgs-unstable": {
       "type": "Git",
@@ -76,10 +76,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v0.18.2",
-      "revision": "ac26a4e5318e4e75fb75668d2c7ee03d8a484eba",
-      "url": "https://api.github.com/repos/getpaseo/paseo/tarball/refs/tags/v0.18.2",
-      "hash": "sha256-hVS7jexuSbCUu14S4gOoHvelY4o5HTcKkiaP01SVemY="
+      "version": "v0.19.1",
+      "revision": "631f64a0d90d40c591537d036bc98557fccb75bf",
+      "url": "https://api.github.com/repos/getpaseo/paseo/tarball/refs/tags/v0.19.1",
+      "hash": "sha256-ajlMOBIYZrfBM1UeWGvrDDgmZ/aqaisr30nCxBJ5GDw="
     },
     "pi-subagents": {
       "type": "GitRelease",
