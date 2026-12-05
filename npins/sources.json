@@ -48,9 +48,9 @@
       },
       "branch": "release-26.05",
       "submodules": false,
-      "revision": "f2b1ac2ceff38df959e3090685f6dc9f6def9427",
-      "url": "https://github.com/NixOS/nixpkgs/archive/f2b1ac2ceff38df959e3090685f6dc9f6def9427.tar.gz",
-      "hash": "sha256-BGjGowgeokQHRi4jswjENotuFuc6iw0ke+aLEcPKujw="
+      "revision": "6c740073a9e48e154c6df091117249e42cfae3b4",
+      "url": "https://github.com/NixOS/nixpkgs/archive/6c740073a9e48e154c6df091117249e42cfae3b4.tar.gz",
+      "hash": "sha256-2MwVzdTX24nRnL8iznC0UgtIv98ebiF3aL1xWevpzwU="
     },
     "nixpkgs-unstable": {
       "type": "Git",
