@@ -10,17 +10,21 @@ let
   sources = import ../../pins.nix;
   jsonFormat = pkgs.formats.json { };
 
-  # Upstream default, kept as a path rather than a literal so `PI_CODING_AGENT_DIR`
-  # only has to be exported if a consumer moves it. The module that will
-  # eventually replace this file hardcodes the same string.
-  configDir = "${config.home.homeDirectory}/.pi/agent";
+  # `programs.pi-coding-agent` owns the agent directory and exports
+  # `PI_CODING_AGENT_DIR` when a consumer moves it, so the files this module
+  # still writes there follow that option rather than restating the default.
+  configDir = config.programs.pi-coding-agent.configDir;
 
   # Skills this repo ships are authored under `./pi/skills/` and built into
   # self-contained directories here; `home.file` symlinks each into
   # `<agent-dir>/skills/` below.
   authoredSkillsDir = ./pi/skills;
 
-  piPackage = config.unstablePkgs.pi-coding-agent;
+  # The package is overridden below because the 26.11 release branch trails
+  # nixpkgs-unstable, and the harness's CLI grows the flags `jobArgs` passes
+  # (e.g. `--thinking max`) before a release branch catches up. Read back from
+  # the merged option so a consumer's override reaches the job scripts too.
+  piPackage = config.programs.pi-coding-agent.package;
 
   # The docs bundled with the exact Pi build this repo installs. Linking them
   # into a skill as `pi-docs/` keeps the guidance in step with the harness it
@@ -1053,30 +1057,56 @@ in
       }
     ];
 
+    # The harness install, `settings.json` and `AGENTS.md` belong to
+    # `programs.pi-coding-agent`: it owns the agent directory layout. The files
+    # this module still writes there — credentials, MCP config, skills, agents,
+    # jobs — are the ones with no upstream option.
+    programs.pi-coding-agent = {
+      enable = true;
+      package = config.unstablePkgs.pi-coding-agent;
+      inherit (cfg) context;
+
+      # Unlike provider and model, these are preferences that apply whether or
+      # not either is configured, so they are never gated behind those keys.
+      settings = {
+        # Flicker-free alt-screen renderer, matching `tui = "fullscreen"` in
+        # `claude.nix`.
+        tuiMode = "fullscreen";
+        # Hide reasoning blocks in the transcript. Reasoning still runs — this
+        # only stops it being rendered, and `/thinking` can reveal the level.
+        hideThinkingBlock = true;
+        # Matches the direnv hooks in `claude.nix`; see `direnvPrefix`.
+        shellCommandPrefix = ". ${direnvPrefix}";
+        # Web search/fetch, GitHub cloning, PDF and video extraction. The
+        # version comes from the `pi-web-access` npins pin, so `update-pins`
+        # bumps it (and its hash) without editing this file; Pi compares the
+        # installed version against this spec and reinstalls when it changes.
+        # `removePrefix` drops the pin's leading `v` (tag `v0.35.0` -> npm
+        # `0.35.0`). Pi installs the package into `<agent-dir>/npm` on first
+        # start, not into the store.
+        #
+        # `pi-subagents` supplies the `subagent` tool that the
+        # `reviewing-changes` skill dispatches its passes to, and the
+        # `<agent-dir>/agents/` scope those pass definitions are installed
+        # into. Both pins are GitHub releases whose tags match their npm
+        # versions, so neither needs a hand-maintained hash.
+        packages = [
+          "npm:pi-web-access@${lib.removePrefix "v" sources.pi-web-access.version}"
+          "npm:pi-subagents@${lib.removePrefix "v" sources.pi-subagents.version}"
+        ]
+        ++ cfg.packages;
+      }
+      // lib.optionalAttrs (cfg.provider != null) { defaultProvider = cfg.provider; }
+      // lib.optionalAttrs (cfg.model != null) { defaultModel = cfg.model; };
+    };
+
     home = {
       packages = [
-        piPackage
         fallback
       ]
       ++ lib.optional (enabledJobs != { }) piJob;
 
       file = {
-        # Pi's global rules are AGENTS.md in the agent directory, which it loads
-        # for every working directory. `pi.context` defaults to the shared
-        # `agent-rules.md` (the same file Claude Code uses), so a
-        # consumer can override it to give Pi its own rules. A path is linked
-        # as-is; an empty context is indistinguishable from none, so skip it
-        # rather than link a blank file.
-      }
-      // (
-        if lib.isPath cfg.context then
-          { "${configDir}/AGENTS.md".source = cfg.context; }
-        else
-          lib.optionalAttrs (cfg.context != "") {
-            "${configDir}/AGENTS.md".text = cfg.context;
-          }
-      )
-      // {
         # Forced for the same reason as auth.json: Pi owns this file too (`pi mcp
         # add` and the `/mcp` toggles write to it), so a real file left by one of
         # those would otherwise block re-linking. Only the user-level file is
@@ -1092,44 +1122,7 @@ in
       ) allSkills
       // lib.mapAttrs' (
         name: agent: lib.nameValuePair "${configDir}/agents/${name}.md" { source = agent; }
-      ) allAgents
-      // {
-        # Always written when Pi is enabled: `tuiMode` and `hideThinkingBlock`
-        # are preferences that apply whether or not a provider or model is
-        # configured, so they must not be gated behind those two keys.
-        "${configDir}/settings.json".source = jsonFormat.generate "pi-settings.json" (
-          {
-            # Flicker-free alt-screen renderer, matching `tui = "fullscreen"` in
-            # `claude.nix`.
-            tuiMode = "fullscreen";
-            # Hide reasoning blocks in the transcript. Reasoning still runs — this
-            # only stops it being rendered, and `/thinking` can reveal the level.
-            hideThinkingBlock = true;
-            # Matches the direnv hooks in `claude.nix`; see `direnvPrefix`.
-            shellCommandPrefix = ". ${direnvPrefix}";
-            # Web search/fetch, GitHub cloning, PDF and video extraction. The
-            # version comes from the `pi-web-access` npins pin, so `update-pins`
-            # bumps it (and its hash) without editing this file; Pi compares the
-            # installed version against this spec and reinstalls when it changes.
-            # `removePrefix` drops the pin's leading `v` (tag `v0.35.0` -> npm
-            # `0.35.0`). Pi installs the package into `<agent-dir>/npm` on first
-            # start, not into the store.
-            #
-            # `pi-subagents` supplies the `subagent` tool that the
-            # `reviewing-changes` skill dispatches its passes to, and the
-            # `<agent-dir>/agents/` scope those pass definitions are installed
-            # into. Both pins are GitHub releases whose tags match their npm
-            # versions, so neither needs a hand-maintained hash.
-            packages = [
-              "npm:pi-web-access@${lib.removePrefix "v" sources.pi-web-access.version}"
-              "npm:pi-subagents@${lib.removePrefix "v" sources.pi-subagents.version}"
-            ]
-            ++ cfg.packages;
-          }
-          // lib.optionalAttrs (cfg.provider != null) { defaultProvider = cfg.provider; }
-          // lib.optionalAttrs (cfg.model != null) { defaultModel = cfg.model; }
-        );
-      };
+      ) allAgents;
 
       # See `authFile` above for why this is a copy instead of a `home.file`
       # symlink. `mv` replaces the destination rather than writing through it, so
