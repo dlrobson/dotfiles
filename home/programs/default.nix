@@ -2,7 +2,6 @@
 
 {
   imports = [
-    ./bash.nix
     ./claude.nix
     ./direnv.nix
     ./fish.nix
