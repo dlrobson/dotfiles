@@ -1,5 +1,9 @@
 # Global Agent Rules
 
+## Shell
+The interactive shell is fish (`$SHELL` and `getent passwd` can both say bash).
+Snippets for the user are fish; commands you run yourself stay bash.
+
 ## Git workflow
 Whenever pushing to a remote branch, surface the URL the remote prints in the `git push`
 output (e.g. GitHub's "Create a pull request" hint line), not just on the first push.
