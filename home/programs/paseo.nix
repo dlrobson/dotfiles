@@ -355,8 +355,9 @@ in
       default = { };
       description = ''
         Rendered to JSON and installed as `$PASEO_HOME/config.json` on every
-        start, mirroring upstream's module. Runtime mutations (CLI, mobile app)
-        are overwritten on restart — pick one, not both.
+        start, mirroring upstream's module, so settings changed from the CLI
+        or app last only until the next restart. The module always sets
+        `agents.resumeOnStartup = true`.
       '';
     };
   };
@@ -396,6 +397,13 @@ in
 
       home.packages = [ cfg.package ];
 
+      # Every deployment gets this, with no option: the unit restarts whenever a
+      # switch changes it, and on failure, and either would otherwise silently
+      # stop the agents that were mid-task. With it, those agents reopen and
+      # are sent Paseo's resume prompt. The app's own toggle for it cannot
+      # stick, because each start reinstalls config.json from `settings`.
+      paseo.settings.agents.resumeOnStartup = true;
+
       systemd.user.services.paseo = {
         Unit = {
           Description = "Paseo - self-hosted daemon for AI coding agents";
@@ -420,9 +428,7 @@ in
           # Absolute paths: the unit's PATH has no coreutils on non-NixOS hosts.
           ExecStartPre = pkgs.writeShellScript "paseo-prepare" ''
             ${pkgs.coreutils}/bin/mkdir -p ${lib.escapeShellArg cfg.dataDir}
-            ${lib.optionalString (cfg.settings != { }) ''
-              ${pkgs.coreutils}/bin/install -m 0600 ${settingsFile} ${lib.escapeShellArg cfg.dataDir}/config.json
-            ''}
+            ${pkgs.coreutils}/bin/install -m 0600 ${settingsFile} ${lib.escapeShellArg cfg.dataDir}/config.json
           '';
 
           Restart = "on-failure";
