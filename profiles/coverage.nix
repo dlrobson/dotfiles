@@ -132,6 +132,15 @@ in
     };
   };
 
+  # Exercises dsh.nix: the package, the wrapper that exports the agenix
+  # credential, and the generated home patch with the provider dictionary and
+  # the default-model row.
+  dsh = {
+    enable = true;
+    model = "deepseek-v4.1-flash";
+    authFile = "/run/agenix/opencode-go";
+  };
+
   # Exercises paseo.nix: the patched package, the user service, the
   # `0.0.0.0`-with-EnvironmentFile assertion's passing branch, the hostnames,
   # relay and web UI env, the git-identity wrapper, the SSH agent passthrough
