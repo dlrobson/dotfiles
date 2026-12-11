@@ -132,13 +132,14 @@ in
     };
   };
 
-  # Exercises dsh.nix: the package, the wrapper that exports the agenix
-  # credential, and the generated home patch with the provider dictionary and
-  # the default-model row.
+  # Exercises dsh.nix: both home-patch rows (a provider route and the default
+  # model that names it), and the wrapper that exports the agenix credential.
   dsh = {
     enable = true;
+    provider = "opencode-go";
     model = "deepseek-v4.1-flash";
-    authFile = "/run/agenix/opencode-go";
+    providers.opencode-go.apiKeyEnv = "OPENCODE_API_KEY";
+    authFiles.OPENCODE_API_KEY = "/run/agenix/opencode-go";
   };
 
   # Exercises paseo.nix: the patched package, the user service, the
