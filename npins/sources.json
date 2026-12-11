@@ -9,9 +9,9 @@
       },
       "branch": "release-26.11",
       "submodules": false,
-      "revision": "5c6bfac978daf0f4a5654229381c03e61343229e",
-      "url": "https://github.com/nix-community/home-manager/archive/5c6bfac978daf0f4a5654229381c03e61343229e.tar.gz",
-      "hash": "sha256-+nReW9+RcOIYXKHUa+m5IqMbUGK+EZjpd1BUzhmW5b4="
+      "revision": "2020811f261f0a8257e5da64fcff740fb11e6b2e",
+      "url": "https://github.com/nix-community/home-manager/archive/2020811f261f0a8257e5da64fcff740fb11e6b2e.tar.gz",
+      "hash": "sha256-xM7h7yqLkcKaEeRxS8BCQp1h+CJFV/e7UpSgYVuA8jc="
     },
     "mblode-agent-skills": {
       "type": "Git",
@@ -48,9 +48,9 @@
       },
       "branch": "release-26.11",
       "submodules": false,
-      "revision": "2a9bc34aec36fb50d338cfa1d518a301c8d77549",
-      "url": "https://github.com/NixOS/nixpkgs/archive/2a9bc34aec36fb50d338cfa1d518a301c8d77549.tar.gz",
-      "hash": "sha256-dtuUgI8/JZA34mp3WlLtPpfc2kP5pIbatgpqH3dAlZY="
+      "revision": "bee9e826e782dd07ec6f0ecb92422c7e995f8918",
+      "url": "https://github.com/NixOS/nixpkgs/archive/bee9e826e782dd07ec6f0ecb92422c7e995f8918.tar.gz",
+      "hash": "sha256-QVEJb5KQ6EyDnyFu5Z8L7Air4ibEsQZU0QBALdFLsUI="
     },
     "nixpkgs-unstable": {
       "type": "Git",
@@ -61,9 +61,9 @@
       },
       "branch": "nixos-unstable",
       "submodules": false,
-      "revision": "f13cc2263db2091fb4650f8029eb334455cbde33",
-      "url": "https://github.com/NixOS/nixpkgs/archive/f13cc2263db2091fb4650f8029eb334455cbde33.tar.gz",
-      "hash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA="
+      "revision": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+      "url": "https://github.com/NixOS/nixpkgs/archive/a349d4b3ce421fa2a68b233bf13609665ebf0884.tar.gz",
+      "hash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y="
     },
     "paseo": {
       "type": "GitRelease",
@@ -76,10 +76,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v0.20.3",
-      "revision": "b55d8abd4867e0a31f265fffc8f876f7100821c7",
-      "url": "https://api.github.com/repos/getpaseo/paseo/tarball/refs/tags/v0.20.3",
-      "hash": "sha256-4DkUx2/CtXIFj1meyvE6OOHlTHArQSOBmSFc9LkL4Lo="
+      "version": "v0.21.1",
+      "revision": "f875f2c70fde210cd9ebd0e89cd81665f5983523",
+      "url": "https://api.github.com/repos/getpaseo/paseo/tarball/refs/tags/v0.21.1",
+      "hash": "sha256-Cm/ZcsHvMEnJLBOz0CMY3e4I87odjjBEFo8KctQZBqM="
     },
     "pi-subagents": {
       "type": "GitRelease",
