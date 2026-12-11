@@ -70,8 +70,7 @@ instead.
 ```text
 home/
   default.nix        # profile selector and shared user options
-  programs/          # CLI tools, shells, editor, agent harnesses (pi, dsh, paseo, claude)
-                     # agent-skills/ holds the skills every harness can use
+  programs/          # CLI tools, shells, editor, agent harnesses (pi, paseo, claude)
   desktop/           # GUI apps, GNOME, non-NixOS (nixGL, KMonad) bits
 modules/common/      # shared helpers (profile constants, private config, unstable pkgs)
 kmonad/              # KMonad mapping + the Ubuntu setup script

@@ -15,11 +15,9 @@ let
   # still writes there follow that option rather than restating the default.
   configDir = config.programs.pi-coding-agent.configDir;
 
-  # Pi-only skills are authored under `./pi/skills/` and built into
+  # Skills this repo ships are authored under `./pi/skills/` and built into
   # self-contained directories here; `home.file` symlinks each into
-  # `<agent-dir>/skills/` below. Skills both harnesses can use live in
-  # `./agent-skills/` and are installed at `~/.agents/skills` by
-  # `agent-skills.nix`, a path Pi also scans.
+  # `<agent-dir>/skills/` below.
   authoredSkillsDir = ./pi/skills;
 
   # The package is overridden below because the 26.11 release branch trails
