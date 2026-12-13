@@ -99,7 +99,7 @@ in
           };
           "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
             binding = "<Primary><Alt>t";
-            command = "${cfg.homeDirectory}/.nix-profile/bin/ghostty";
+            command = "${config.home.profileDirectory}/bin/ghostty";
             name = "open-terminal";
           };
         };
