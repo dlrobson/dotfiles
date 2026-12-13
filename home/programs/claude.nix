@@ -43,35 +43,6 @@ in
         # listing is ~1.7% of context); actual cost is negligible either way
         # (~3.3k tokens total), so raise the cap to stop the startup warning.
         skillListingBudgetFraction = 0.02;
-        # Pre-approved actions recurring across repos. Without the sandbox,
-        # every Bash command prompts unless it matches an entry here — the
-        # routine read-only ones (git fetch/pull) are allowed; anything that
-        # mutates shared state (push, reset) still asks.
-        permissions = {
-          deny = [
-            # Hard block, backstopping the "never run sudo" rule in `context`
-            # above (a prose instruction the model could ignore or have
-            # overridden mid-conversation) with harness-level enforcement.
-            "Bash(sudo *)"
-          ];
-          ask = [
-            "Bash(git push *)"
-            "Bash(git reset *)"
-          ];
-          allow = [
-            "Bash(git fetch *)"
-            "Bash(git pull *)"
-            "mcp__plugin_claude-code-home-manager_nixos__nix"
-            "WebFetch(domain:tailscale.com)"
-            "WebFetch(domain:mynixos.com)"
-            "WebFetch(domain:codeload.github.com)"
-            "WebFetch(domain:raw.githubusercontent.com)"
-            "WebSearch"
-            "Skill(code-review)"
-            "Skill(simplify)"
-            "Skill(verify)"
-          ];
-        };
         attribution = {
           commit = "";
           pr = "";

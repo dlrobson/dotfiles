@@ -1116,6 +1116,12 @@ in
           force = true;
           source = jsonFormat.generate "pi-mcp.json" { mcpServers = allMcpServers; };
         };
+        # Backs the "Worktrees" rule in `agent-rules.md`. The rule is prose a
+        # model can ignore; this is the `tool_call` gate that asks the user
+        # before a worktree-creating call and blocks on a no. Paseo renders the
+        # prompt as a permission request, so an agent it launches still asks a
+        # person instead of failing silently.
+        "${configDir}/extensions/worktree-approval.ts".source = ./pi/extensions/worktree-approval.ts;
       }
       // lib.mapAttrs' (
         name: skill: lib.nameValuePair "${configDir}/skills/${name}" { source = skill; }

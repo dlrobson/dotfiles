@@ -8,6 +8,11 @@ Snippets for the user are fish; commands you run yourself stay bash.
 Whenever pushing to a remote branch, surface the URL the remote prints in the `git push`
 output (e.g. GitHub's "Create a pull request" hint line), not just on the first push.
 
+## Worktrees
+Ask before creating a worktree — `git worktree add`, a subagent's `worktree`
+isolation, or a Paseo workspace with `isolation: "worktree"` — then wait for the
+answer; the user or Paseo creates it.
+
 ## Safety
 Never run `sudo`. Ask the user to run the privileged command themselves.
 
