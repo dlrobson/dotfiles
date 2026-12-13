@@ -22,9 +22,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "84b523af28655c6b197c67b655218b0b2ac0930c",
-      "url": "https://github.com/mblode/agent-skills/archive/84b523af28655c6b197c67b655218b0b2ac0930c.tar.gz",
-      "hash": "sha256-kc2ZOoAJnyROJPTjmj7OeO105q50bj/0gUpuMKNN4Q4="
+      "revision": "33b3d82cc63d8dc0dfc6d8abab83d22551b6854a",
+      "url": "https://github.com/mblode/agent-skills/archive/33b3d82cc63d8dc0dfc6d8abab83d22551b6854a.tar.gz",
+      "hash": "sha256-J9DPZrNmUR3uWPVixFowjNWnS3KJxdp//dvmREDEe10="
     },
     "nixGL": {
       "type": "Git",
@@ -48,9 +48,9 @@
       },
       "branch": "release-26.11",
       "submodules": false,
-      "revision": "98eb00889dd202218c842ce1802e0ddd9132925b",
-      "url": "https://github.com/NixOS/nixpkgs/archive/98eb00889dd202218c842ce1802e0ddd9132925b.tar.gz",
-      "hash": "sha256-RWNrjszxWnep5inGJ0ld/MldNFJc0BgM/ZePLiUBUPg="
+      "revision": "0f37b575bd5976579423b6676dcf24e4338900a7",
+      "url": "https://github.com/NixOS/nixpkgs/archive/0f37b575bd5976579423b6676dcf24e4338900a7.tar.gz",
+      "hash": "sha256-/KRfk9rcGwmRiJ/z4kK9goRMgkrG/59POJLFzTTiIrQ="
     },
     "nixpkgs-unstable": {
       "type": "Git",
@@ -76,10 +76,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v0.21.1",
-      "revision": "f875f2c70fde210cd9ebd0e89cd81665f5983523",
-      "url": "https://api.github.com/repos/getpaseo/paseo/tarball/refs/tags/v0.21.1",
-      "hash": "sha256-Cm/ZcsHvMEnJLBOz0CMY3e4I87odjjBEFo8KctQZBqM="
+      "version": "v0.21.3",
+      "revision": "001759388073c671161dde5006ae008a56b25d2e",
+      "url": "https://api.github.com/repos/getpaseo/paseo/tarball/refs/tags/v0.21.3",
+      "hash": "sha256-mFcIvPrga7uQy8DCYXMCYx5Cn5HBoZEaVPnbFikZza4="
     },
     "pi-subagents": {
       "type": "GitRelease",
