@@ -144,6 +144,9 @@ in
     desktop.enable = true;
   };
 
+  # Exercises claude.nix: the package, settings, skills and MCP server.
+  claude.enable = true;
+
   # Exercises the conditional `includes` block in git.nix.
   private.dir = "/nonexistent/nixos-config-private";
 }

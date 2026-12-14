@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   ...
 }:
@@ -40,11 +39,4 @@ in
     options = lib.mkDefault "--delete-older-than 30d";
     persistent = lib.mkDefault true;
   };
-
-  # `desktop` means "install the GUI applications", so it merely seeds this.
-  # `mkDefault` keeps a consumer free to disagree without `mkForce`: a host
-  # can want the GUI apps but not an agent harness, or Claude Code on a
-  # minimal account. See `claude.nix` for what `claude.enable` gates — the
-  # package, settings and fish abbreviations are all behind it.
-  claude.enable = lib.mkDefault config.desktop.enable;
 }

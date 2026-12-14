@@ -6,7 +6,7 @@ It is used two ways:
 
 - **As a library.** Other repos pin it with [npins](https://github.com/nix-community/npins)
   and import `${sources.dotfiles}/home` into their own Home Manager users. Options that
-  vary per deployment (`pi.enable`, `paseo.enable`, `pi.jobs`, `pi.windowTrigger.schedule`, `desktop.enable`, …)
+  vary per deployment (`pi.enable`, `claude.enable`, `paseo.enable`, `pi.jobs`, `pi.windowTrigger.schedule`, `desktop.enable`, …)
   default to off/empty here, and the consuming repo sets real values. A consumer on a
   non-NixOS host also sets `targets.genericLinux.enable`, which turns on nixGL and KMonad
   for the desktop apps.
