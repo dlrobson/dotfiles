@@ -124,10 +124,34 @@ let
     };
   };
 
+  # One Gmail server per account label, so `personal` and `work` sign in
+  # separately: Pi keys OAuth credentials by server name and URL. `v1self` is
+  # Google's endpoint for clients without MCP form elicitation, which Pi does
+  # not implement; `/mcp/v1` would fail on the first approval-requiring tool.
+  gmailMcpServers = lib.optionalAttrs cfg.gmail.enable (
+    lib.listToAttrs (
+      map (
+        account:
+        lib.nameValuePair "gmail-${account}" {
+          url = "https://gmailmcp.googleapis.com/mcp/v1self";
+          description = "Search, read, and draft Gmail messages";
+          exposure = "deferred";
+          oauth = {
+            inherit (cfg.gmail) clientId clientSecret;
+            callbackPort = 8765;
+            # Compose also permits sending; a job's `tools` allowlist is the
+            # way to keep an unattended run to reading and drafts only.
+            scope = "https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.compose";
+          };
+        }
+      ) cfg.gmail.accounts
+    )
+  );
+
   # Merged recursively, unlike skills and agents, so a consumer can adjust a
   # shipped server (`pi.mcpServers.nixos.enabled = false`) without restating
   # its `command`.
-  allMcpServers = lib.recursiveUpdate authoredMcpServers cfg.mcpServers;
+  allMcpServers = lib.recursiveUpdate (authoredMcpServers // gmailMcpServers) cfg.mcpServers;
 
   # Pi only accepts server names made of letters, digits, `_` and `-`.
   badMcpNames = lib.filter (name: builtins.match "[A-Za-z0-9_-]+" name == null) (
@@ -326,6 +350,49 @@ in
         what is declared here. Change servers through this option.
       '';
     };
+
+    gmail = {
+      enable = lib.mkEnableOption "Gmail MCP servers for Pi";
+
+      accounts = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+        default = [ ];
+        example = [
+          "personal"
+          "work"
+        ];
+        description = ''
+          Account labels, each becoming a server named `gmail-<label>` that
+          signs in with its own Google account. Labels become part of a Pi
+          server name, so use only letters, digits, `_` and `-`.
+
+          After enabling and applying the configuration, sign each one in
+          once with `pi mcp login gmail-<label>`.
+        '';
+      };
+
+      clientId = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        example = "1234567890-abc.apps.googleusercontent.com";
+        description = ''
+          Google Cloud OAuth 2.0 client ID, with "Use this client for an
+          AI-powered agent" selected. Google requires a pre-registered client
+          for the Workspace MCP servers, so Pi's dynamic registration cannot
+          be used.
+        '';
+      };
+
+      clientSecret = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        example = "!cat /run/agenix/google-oauth-client-secret";
+        description = ''
+          OAuth client secret, as a credential command like
+          {option}`pi.auth` so it never enters the world-readable Nix store.
+        '';
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -346,6 +413,18 @@ in
           pi.mcpServers has server names Pi rejects: ${lib.concatStringsSep ", " badMcpNames}.
           Names may contain only letters, digits, `_` and `-`.
         '';
+      }
+      {
+        assertion = !cfg.gmail.enable || cfg.gmail.accounts != [ ];
+        message = "pi.gmail.enable is set but pi.gmail.accounts is empty.";
+      }
+      {
+        assertion = !cfg.gmail.enable || cfg.gmail.clientId != null;
+        message = "pi.gmail.enable is set but pi.gmail.clientId is null.";
+      }
+      {
+        assertion = !cfg.gmail.enable || cfg.gmail.clientSecret != null;
+        message = "pi.gmail.enable is set but pi.gmail.clientSecret is null.";
       }
     ];
 

@@ -123,6 +123,15 @@ in
       };
       oauth-example.url = "https://mcp.example.com/mcp";
     };
+    gmail = {
+      enable = true;
+      accounts = [
+        "personal"
+        "work"
+      ];
+      clientId = "coverage-client-id.apps.googleusercontent.com";
+      clientSecret = "!cat /run/agenix/google-oauth-client-secret";
+    };
   };
 
   # Exercises paseo.nix: the patched package, the user service, the
