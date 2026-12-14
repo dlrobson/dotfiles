@@ -5,8 +5,6 @@
 }:
 
 {
-  imports = [ ../../modules/common/unstable-pkgs.nix ];
-
   programs.rbw = {
     enable = true;
     package = config.unstablePkgs.rbw;

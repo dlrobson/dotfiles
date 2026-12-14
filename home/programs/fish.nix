@@ -1,8 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  imports = [ ../../modules/common/unstable-pkgs.nix ];
-
   programs.fish = {
     enable = true;
     package = config.unstablePkgs.fish;

@@ -1,19 +1,15 @@
 _:
 
-let
-  homeDirectory = builtins.getEnv "HOME";
-  username = builtins.getEnv "USER";
-in
 {
-  imports = [ ../home ];
+  imports = [ ./minimal.nix ];
 
-  home-manager-configuration = {
+  # The standalone desktop profile deploys to an Ubuntu GNOME workstation.
+  desktop = {
     enable = true;
-    profile = "desktop";
-    inherit username homeDirectory;
+    gnome.enable = true;
   };
 
-  nixpkgs.config.allowUnfree = true;
+  targets.genericLinux.enable = true;
 
   # The desktop client, not the daemon: the app bundles and manages its own
   # daemon, so `paseo.enable` stays off here (the consuming deployment decides

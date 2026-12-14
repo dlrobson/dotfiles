@@ -1,21 +1,16 @@
 { lib, ... }:
 
 {
-  options.private = {
-    available = lib.mkOption {
-      type = lib.types.bool;
-      default = false;
-      description = "Whether nixos-config-private is present.";
-    };
-    dir = lib.mkOption {
-      type = lib.types.str;
-      default = "";
-      description = "Absolute path to nixos-config-private/. Always set; check available first.";
-    };
-  };
+  imports = [
+    (lib.mkRemovedOptionModule [
+      "private"
+      "available"
+    ] "Setting `private.dir` is what marks nixos-config-private as present.")
+  ];
 
-  config.private = {
-    available = false;
-    dir = "";
+  options.private.dir = lib.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    description = "Absolute path to nixos-config-private/, or null where it is not present.";
   };
 }

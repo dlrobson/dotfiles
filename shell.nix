@@ -39,11 +39,6 @@ let
     '';
   };
 
-  build = pkgs.writeShellApplication {
-    name = "build";
-    text = ''echo "No build step for dotfiles"'';
-  };
-
   format = pkgs.writeShellApplication {
     name = "format";
     text = ''
@@ -69,7 +64,6 @@ pkgs.mkShell {
     check
     format
     run-tests
-    build
     update-pins
   ];
 }

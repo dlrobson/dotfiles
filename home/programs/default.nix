@@ -9,7 +9,7 @@
     ./git.nix
     ./packages.nix
     ./paseo.nix
-    ./pi.nix
+    ./pi
     ./rbw.nix
     ./ssh.nix
     ./tmux.nix

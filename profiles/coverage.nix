@@ -1,8 +1,7 @@
-{ lib, pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
-  homeDirectory = builtins.getEnv "HOME";
-  username = builtins.getEnv "USER";
+  inherit (config.home) homeDirectory;
 in
 {
   # Not a deployment target — a test fixture. `minimal` and `desktop` leave
@@ -16,15 +15,9 @@ in
   # interpolated into config, not read.
   #
   # Adding a per-deployment option? Add it here too, or it is untested.
-  imports = [ ../home ];
+  imports = [ ./desktop.nix ];
 
-  home-manager-configuration = {
-    enable = true;
-    profile = "desktop";
-    inherit username homeDirectory;
-  };
-
-  # Exercises pi.nix: the package, all three JSON files, the shipped skill built by
+  # Exercises home/programs/pi/: the package, all three JSON files, the shipped skill built by
   # `authoredSkills`, the shipped agents built by `authoredAgents`,
   # consumer-supplied `agents`, `skills` and `context` entries, the always-on
   # reply prompt wiring, the window trigger as the `window-trigger` job (its
@@ -151,13 +144,6 @@ in
     desktop.enable = true;
   };
 
-  # Exercises the conditional `includes` block in git.nix. `private.nix` sets
-  # these as plain definitions rather than `mkDefault`, so overriding them takes
-  # `mkForce`.
-  private = {
-    available = lib.mkForce true;
-    dir = lib.mkForce "/nonexistent/nixos-config-private";
-  };
-
-  nixpkgs.config.allowUnfree = true;
+  # Exercises the conditional `includes` block in git.nix.
+  private.dir = "/nonexistent/nixos-config-private";
 }

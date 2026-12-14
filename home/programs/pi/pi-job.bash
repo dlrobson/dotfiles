@@ -1,4 +1,4 @@
-# Body of `pi-job`. pi.nix prepends the job data it reads:
+# Body of `pi-job`. jobs.nix prepends the job data it reads:
 #   pi          the Pi executable
 #   state_root  the `notify` state directory, one subdirectory per job
 #   glow_style  the glow style answers are rendered with

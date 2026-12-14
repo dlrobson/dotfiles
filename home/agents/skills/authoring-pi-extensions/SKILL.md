@@ -87,15 +87,15 @@ is untracked drift rather than part of the configuration. **Never create files
 there** — not even to "just try" a prompt template or extension. Describe the
 change and wire it through Nix instead.
 
-What `pi.nix` can deploy today:
+What `home/programs/pi/` can deploy today:
 
 | Resource | Supported? | How |
 |---|---|---|
-| Skills | **Yes** | Add `home/programs/pi/skills/<name>/SKILL.md` (auto-discovered, built into the store, symlinked into `<agent-dir>/skills/`, no other wiring). A consuming deployment can add its own through the `pi.skills` option. |
-| Subagent definitions | **Yes** | Add `home/programs/pi/agents/<name>.md` (auto-discovered, symlinked into `<agent-dir>/agents/`, no other wiring). A consuming deployment can add its own through the `pi.agents` option. These are only read by the `pi-subagents` extension. |
-| MCP servers | **Yes** | `pi.nix` always ships a `nixos` server (`mcp-nixos` from nixpkgs). The `pi.mcpServers` option (attrset of Pi's own `mcpServers` entries, merged recursively over it) generates the user-level `~/.pi/agent/mcp.json`. Keep secrets out of it: use `${VAR}` or `!cat /run/agenix/...`. OAuth sign-in (`pi mcp login`) and its `mcp-auth.json` tokens stay imperative. The file is a read-only symlink, so `pi mcp add` and the `/mcp` toggles fail; edit the option instead. |
-| Packages | Fixed list | Hardcoded in `settings.json` (currently `pi-web-access` and `pi-subagents`); no option. |
-| Prompt templates, extensions, themes | **No** | No `pi.prompts` / `pi.extensions` / `pi.themes` option exists. Say so, and propose adding one that mirrors the `allSkills` / `home.file` pattern in `pi.nix`. Any new option for per-deployment content must also be added to `profiles/coverage.nix`, or it goes untested. |
+| Skills | **Yes** | Add `home/agents/skills/<name>/SKILL.md` (auto-discovered, built into the store, symlinked into `<agent-dir>/skills/`, no other wiring). A consuming deployment can add its own through the `pi.skills` option. |
+| Subagent definitions | **Yes** | Add `home/programs/pi/subagents/<name>.md` (auto-discovered, symlinked into `<agent-dir>/agents/`, no other wiring). A consuming deployment can add its own through the `pi.agents` option. These are only read by the `pi-subagents` extension. |
+| MCP servers | **Yes** | `home/programs/pi/` always ships a `nixos` server (`mcp-nixos` from nixpkgs). The `pi.mcpServers` option (attrset of Pi's own `mcpServers` entries, merged recursively over it) generates the user-level `~/.pi/agent/mcp.json`. Keep secrets out of it: use `${VAR}` or `!cat /run/agenix/...`. OAuth sign-in (`pi mcp login`) and its `mcp-auth.json` tokens stay imperative. The file is a read-only symlink, so `pi mcp add` and the `/mcp` toggles fail; edit the option instead. |
+| Packages | **Yes** | `pi-web-access` and `pi-subagents` always ship; the `pi.packages` option appends more specs to `settings.json`. Pin a version. |
+| Prompt templates, extensions, themes | **No** | No `pi.prompts` / `pi.extensions` / `pi.themes` option exists. Say so, and propose adding one that mirrors the `allSkills` / `home.file` pattern in `home/programs/pi/`. Any new option for per-deployment content must also be added to `profiles/coverage.nix`, or it goes untested. |
 | Project-level `.pi/` in a repo | Not Nix-managed | It is committed to that repo like any other file, and loads only after project trust. Don't route it through `pi.*` options. |
 
 A conventional path such as `~/.pi/agent/prompts/` is where Pi *looks*, not
@@ -104,4 +104,4 @@ user there is no Nix route yet before giving the path.
 
 When asked where something goes, answer with the user-level vs project-level
 choice and the Nix change it needs, and offer to implement it; don't invent
-option names that `pi.nix` does not define.
+option names that `home/programs/pi/` does not define.

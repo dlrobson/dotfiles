@@ -1,16 +1,11 @@
 _:
 
-let
-  homeDirectory = builtins.getEnv "HOME";
-  username = builtins.getEnv "USER";
-in
 {
   imports = [ ../home ];
 
-  home-manager-configuration = {
-    enable = true;
-    profile = "minimal";
-    inherit username homeDirectory;
+  home = {
+    username = builtins.getEnv "USER";
+    homeDirectory = builtins.getEnv "HOME";
   };
 
   nixpkgs.config.allowUnfree = true;

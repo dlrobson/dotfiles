@@ -1,5 +1,5 @@
 /**
- * The "Worktrees" rule in `agent-rules.md`, as a gate the model cannot skip.
+ * The "Worktrees" rule in `home/agents/rules.md`, as a gate the model cannot skip.
  *
  * Paseo gives every agent a worktree it manages and reclaims, so a second one
  * is a tree nobody removes. `ctx.ui.confirm` reaches a Paseo-launched agent's

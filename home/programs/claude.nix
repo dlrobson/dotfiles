@@ -22,16 +22,16 @@ in
       # Pi. Keeping them here rather than inline means they are not gated
       # behind this `mkIf cfg.enable` — disabled Claude Code would otherwise
       # blank the context Pi reads.
-      context = ./agent-rules.md;
+      context = ../agents/rules.md;
       # The same `mcp-nixos` server Pi ships, from nixpkgs rather than `uvx`, so
       # it needs no `uv`, Python or network at runtime. Home Manager serves
       # these servers from a generated `claude-code-home-manager` plugin, which
       # is why its tools are named `mcp__plugin_claude-code-home-manager_*`.
       mcpServers.nixos.command = lib.getExe config.unstablePkgs.mcp-nixos;
-      # The testing rules are one skill both harnesses read. Pi builds the same
-      # directory from `./pi/skills/` (it needs the build step to carry
-      # `pi-docs/`); here the source directory is linked as-is.
-      skills.test-design = ./pi/skills/test-design;
+      # The testing rules are one skill both harnesses read. Pi builds its copy
+      # of the directory (it needs the build step to carry `pi-docs/`); here the
+      # source directory is linked as-is.
+      skills.test-design = ../agents/skills/test-design;
       settings = {
         # Flicker-free alt-screen renderer with virtualized scrollback
         # (equivalent to CLAUDE_CODE_NO_FLICKER=1; toggle live via /tui).
@@ -70,25 +70,14 @@ in
       };
     };
 
-    home = {
-      # These two are fully derived from settings above, so always
-      # overwrite rather than backing up (avoids "would be clobbered"
-      # failures when a stale real file/.backup already exists — this bit
-      # settings.json specifically: a pre-existing real file at that path,
-      # e.g. one Claude Code itself wrote before this repo managed it, made
-      # every activation silently skip re-linking it ("Existing file
-      # '.../.claude/settings.json' would be clobbered" in the
-      # home-manager-admin.service journal) instead of failing loudly, so
-      # config changes there never actually took effect).
-      file = {
-        "${config.home.homeDirectory}/.claude/CLAUDE.md".force = true;
-        "${config.home.homeDirectory}/.claude/settings.json".force = true;
-      };
-
-      sessionPath = [
-        "${config.home.homeDirectory}/.npm-global/bin"
-        "${config.home.homeDirectory}/.local/bin"
-      ];
+    # Both files are fully derived from the settings above, so a real file at
+    # either path is overwritten rather than kept. Claude Code writes
+    # settings.json itself, and a file it wrote makes an unforced activation
+    # skip the link and log "would be clobbered" instead of failing, so the
+    # declared settings silently never take effect.
+    home.file = {
+      "${config.home.homeDirectory}/.claude/CLAUDE.md".force = true;
+      "${config.home.homeDirectory}/.claude/settings.json".force = true;
     };
   };
 }

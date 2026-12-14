@@ -8,11 +8,6 @@ let
   ignores = import ./git-base-ignores.nix;
 in
 {
-  imports = [
-    ../../modules/common/private.nix
-    ../../modules/common/unstable-pkgs.nix
-  ];
-
   programs.difftastic = {
     enable = true;
     package = config.unstablePkgs.difftastic;
@@ -35,7 +30,7 @@ in
       };
     };
 
-    includes = lib.optionals config.private.available [
+    includes = lib.optionals (config.private.dir != null) [
       {
         contents.core.hooksPath = "${config.private.dir}/.githooks";
       }

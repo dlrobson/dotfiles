@@ -6,8 +6,10 @@ It is used two ways:
 
 - **As a library.** Other repos pin it with [npins](https://github.com/nix-community/npins)
   and import `${sources.dotfiles}/home` into their own Home Manager users. Options that
-  vary per deployment (`pi.enable`, `paseo.enable`, `pi.jobs`, `pi.windowTrigger.schedule`, …)
-  default to off/empty here, and the consuming repo sets real values.
+  vary per deployment (`pi.enable`, `paseo.enable`, `pi.jobs`, `pi.windowTrigger.schedule`, `desktop.enable`, …)
+  default to off/empty here, and the consuming repo sets real values. A consumer on a
+  non-NixOS host also sets `targets.genericLinux.enable`, which turns on nixGL and KMonad
+  for the desktop apps.
 - **Standalone.** `./setup.sh <profile>` deploys a profile directly. This is how the
   Ubuntu machine is configured.
 
@@ -33,7 +35,7 @@ chsh -s "$(command -v fish)"
 | Profile | Contents |
 |---|---|
 | `minimal` | CLI tools, shell, git, tmux, Vim, agent CLIs |
-| `desktop` | `minimal` plus GUI apps (Ghostty, Chromium, VS Code), GNOME settings, and KMonad on non-NixOS hosts |
+| `desktop` | `minimal` plus GUI apps (Ghostty, Brave, VS Code), GNOME settings, and KMonad |
 
 `setup.sh` is the only thing that switches the configuration — nothing applies changes
 on its own.
@@ -56,8 +58,8 @@ per-deployment option? Add it to `profiles/coverage.nix` too, or it goes unteste
 ## KMonad (Ubuntu/Debian only)
 
 KMonad remaps the ThinkPad keyboard (Caps and Space tap-hold bindings, plus a mod layer).
-It is skipped on NixOS, where the consuming system config owns keyboard remapping
-instead.
+It is built only with `targets.genericLinux.enable`, which the `desktop` profile sets. On
+NixOS the consuming system config owns keyboard remapping instead.
 
 1. Deploy the `desktop` profile.
 2. Run `./kmonad/kmonad-setup.sh` — needs root for the udev rule and the
@@ -69,10 +71,11 @@ instead.
 
 ```text
 home/
-  default.nix        # profile selector and shared user options
+  default.nix        # entry point consumers import; generation GC
+  agents/            # rules and skills shared by Pi and Claude Code
   programs/          # CLI tools, shells, editor, agent harnesses (pi, paseo, claude)
-  desktop/           # GUI apps, GNOME, non-NixOS (nixGL, KMonad) bits
-modules/common/      # shared helpers (profile constants, private config, unstable pkgs)
+  desktop/           # GUI apps (`desktop.enable`), GNOME, nixGL and KMonad on non-NixOS
+modules/common/      # shared helpers (private config, unstable pkgs)
 kmonad/              # KMonad mapping + the Ubuntu setup script
 profiles/            # deployable entrypoints, plus the coverage fixture
 npins/               # pinned dependencies
