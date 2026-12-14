@@ -8,10 +8,9 @@ description: Decide what to test and how — what a test may reach, what to doub
 ## Do the testing; propose what outgrows the change
 
 Do the testing the change needs without asking. That includes a small seam that
-makes the code testable: a parameter with a default that leaves existing callers
-unchanged, such as `sleep=time.sleep` or `now = Date.now`. Rust has no default
-parameters: a private `fn foo_with(clock: &impl Clock)` that the public `foo`
-calls with the real clock, tested from the in-file `#[cfg(test)] mod`. Do not
+makes the code testable and leaves existing callers unchanged, such as
+`fn foo_with(clock: &impl Clock)`, which `foo` calls with the real clock,
+`pub(super)` so the sibling test file can call it. Do not
 stop to ask about testing and leave the change unmade.
 
 Leave out testing that would cost more than the change itself, and propose it
@@ -49,24 +48,22 @@ public API. Reach the code without widening it, in this order:
    real callers use.
 2. **Reach it from inside.** A test inside the module may call the module's
    internal interface: unexported items that other code in the module calls.
-   Rust: a `#[cfg(test)] mod` in the same file. TypeScript has no module-private
-   test scope, so a separate test file sees only exports. Where the Vitest
-   config already sets `includeSource` and the build defines
-   `import.meta.vitest` as `undefined`, an in-source test
-   (`if (import.meta.vitest)`) is inside the module. Otherwise test through the
-   public interface; setting that up is infrastructure to propose. Python: a
-   test file may import the module's `_private` names; do not drop the
-   underscore for it.
+   Rust: a sibling file, `foo_tests.rs` beside `foo.rs`, declared
+   `#[cfg(test)] mod foo_tests;` next to `mod foo;`. It sees the `pub(super)`
+   and `pub(crate)` items the module's other files call, and not `foo.rs`'s
+   private ones, so the compiler holds the boundary. Not an in-file
+   `#[cfg(test)] mod tests`: it sees private items. An item that is not `pub`
+   and that only a test calls is dead code in the non-test build, so
+   `-D warnings` fails it.
 3. **Change the design.** If neither works, the seam is in the wrong place. Move
    the seam; do not publish it. A redesign of code the change does not
    otherwise touch outgrows the change, so propose it instead.
 
 A build tag or feature flag that exports the code only to tests is still a
 second API, maintained and unversioned. It counts as widening. So does a
-production branch that checks for a test run (`cfg!(test)`,
-`NODE_ENV === 'test'`).
+production branch that checks for a test run (`cfg!(test)`).
 
-Taking an external dependency as a defaulted parameter or constructor argument
+Taking an external dependency as a parameter or constructor argument
 is the seam *Ambient dependencies* asks for, not widening. Widening exposes
 internals — a helper, a field, state — so a test can reach them.
 
@@ -113,7 +110,7 @@ The seam is that interface, not a patched library global: a patched global
 doubles every user of it and hides the dependency from the type.
 
 Declare the interface your code needs, not the library's API. A port that copies
-`httpx.Client` or `reqwest::Client` buys the boilerplate without the decoupling,
+`reqwest::Client` buys the boilerplate without the decoupling,
 and still drifts when the library changes. One operation with your own types is
 the usual size, and it is worth declaring only where you were about to double
 something anyway.
@@ -179,6 +176,6 @@ only, and never over the whole crate or package, which can take hours. Rust:
 `git add -N <new files>` so they show, then
 `git diff --no-ext-diff $(git merge-base HEAD <base>) > /tmp/change.diff &&
 cargo mutants --in-diff /tmp/change.diff`. `--no-ext-diff` keeps an external
-diff tool such as difftastic from replacing the patch. Stryker: `--mutate <files>`. A
+diff tool such as difftastic from replacing the patch. A
 survivor is a hole only when you can name the regression it lets through; close
 those and leave the rest.
