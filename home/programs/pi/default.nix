@@ -139,9 +139,10 @@ let
           oauth = {
             inherit (cfg.gmail) clientId clientSecret;
             callbackPort = 8765;
-            # Compose also permits sending; a job's `tools` allowlist is the
-            # way to keep an unattended run to reading and drafts only.
-            scope = "https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.compose";
+            # Compose also permits sending; modify allows moving, labelling and
+            # trashing threads. A job's `tools` allowlist is the way to keep an
+            # unattended run to reading and drafts only.
+            scope = "https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.compose https://www.googleapis.com/auth/gmail.modify";
           };
         }
       ) cfg.gmail.accounts
