@@ -56,6 +56,15 @@ let
       overrides = builtins.removeAttrs package.overrides direct;
     };
 
+  # importNpmLock rewrites only the root package.json. A workspace manifest
+  # that declares a dependency as a tarball URL still makes npm fetch that URL
+  # even though the lock points the package at a store path, and npmConfigHook
+  # runs offline. Rewrite those specs to the resolved version so npm uses the
+  # lock entry.
+  workspaceUrlDeps = ''
+    node ${./paseo-workspace-url-deps.mjs}
+  '';
+
   # Gorhom's public entry point omits the internal provider and layout constant
   # used by SheetHostScope, so the app renders an undefined component and fails
   # with React error #130. Both the daemon's bundled web UI and the desktop app
@@ -97,6 +106,7 @@ let
               packageLock = npmLock args.src;
             };
             inherit (config.unstablePkgs.importNpmLock) npmConfigHook;
+            postPatch = (args.postPatch or "") + workspaceUrlDeps;
           }
         );
     }).overrideAttrs
@@ -131,6 +141,7 @@ let
         // {
           npmConfigHook = config.unstablePkgs.importNpmLock.npmConfigHook;
           patches = (args.patches or [ ]) ++ appPatches ++ desktopPatches;
+          postPatch = (args.postPatch or "") + workspaceUrlDeps;
         }
       );
   };
