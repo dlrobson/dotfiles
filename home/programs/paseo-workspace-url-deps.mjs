@@ -2,7 +2,8 @@
 // to a store path, but leaves workspace manifests untouched. npm still resolves
 // a workspace dependency declared as a tarball URL by fetching that URL, and
 // npmConfigHook runs offline. Rewrite those specs to the version the lock
-// resolves so npm uses the store-backed lock entry instead.
+// resolves so npm uses the store-backed lock entry instead. (The lock half of
+// this rewrite lives in paseo-npm-lock.nix.)
 //
 // This is derived from package-lock.json rather than a static patch because
 // upstream changes the URL (and version) with releases; a patch would need

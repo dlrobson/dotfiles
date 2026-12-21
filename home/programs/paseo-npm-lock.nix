@@ -79,19 +79,40 @@ let
   # variants as `optionalDependencies` of their parent, so the parent has to
   # stop asking for them.
   scrubDeps = deps: lib.filterAttrs (name: _: lib.elem name provided) deps;
-  scrub =
+
+  # npm resolves a dependency whose spec is a tarball URL by fetching that URL
+  # even when the `node_modules` entry resolves to a store path. importNpmLock
+  # rewrites the root package.json and the entries to `file:` paths, but leaves
+  # URL specs in workspace entries. Replace them with the locked version, the
+  # same rewrite paseo-workspace-url-deps.mjs applies to workspace manifests.
+  urlSpecVersion =
+    name: spec:
+    let
+      resolved = lock.packages."node_modules/${name}".version or null;
+    in
+    if resolved != null && (lib.hasPrefix "http://" spec || lib.hasPrefix "https://" spec) then
+      resolved
+    else
+      spec;
+  normalizeUrlSpecs = deps: lib.mapAttrs urlSpecVersion deps;
+
+  dependencyFields = [
+    "dependencies"
+    "optionalDependencies"
+    "devDependencies"
+    "peerDependencies"
+  ];
+  clean =
     module:
     lib.foldl'
       (
         acc: field:
-        if builtins.hasAttr field acc then acc // { ${field} = scrubDeps acc.${field}; } else acc
+        if builtins.hasAttr field acc then
+          acc // { ${field} = normalizeUrlSpecs (scrubDeps acc.${field}); }
+        else
+          acc
       )
       module
-      [
-        "dependencies"
-        "optionalDependencies"
-        "devDependencies"
-        "peerDependencies"
-      ];
+      dependencyFields;
 in
-lock // { packages = lib.mapAttrs (_: scrub) kept; }
+lock // { packages = lib.mapAttrs (_: clean) kept; }
