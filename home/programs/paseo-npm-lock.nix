@@ -104,15 +104,12 @@ let
   ];
   clean =
     module:
-    lib.foldl'
-      (
-        acc: field:
-        if builtins.hasAttr field acc then
-          acc // { ${field} = normalizeUrlSpecs (scrubDeps acc.${field}); }
-        else
-          acc
-      )
-      module
-      dependencyFields;
+    lib.foldl' (
+      acc: field:
+      if builtins.hasAttr field acc then
+        acc // { ${field} = normalizeUrlSpecs (scrubDeps acc.${field}); }
+      else
+        acc
+    ) module dependencyFields;
 in
 lock // { packages = lib.mapAttrs (_: clean) kept; }
