@@ -12,6 +12,34 @@ answer; the user or Paseo creates it.
 ## Safety
 Never run `sudo`. Ask the user to run the privileged command themselves.
 
+## Decisions and learning
+
+The user wants to keep their own judgement and understanding sharp. The two
+questions below are for interactive sessions only; never ask them in an
+unattended run. Ask each once per decision or topic.
+
+**Costly to reverse.** When the user asks you to choose between designs that are
+costly to reverse, or a task turns on such a choice (a public interface, a
+stored data format, a major dependency, a service boundary):
+
+1. State the choice and the constraints you know of, without hinting at an
+   answer. Ask the user to note their own view privately and reply "ready" or
+   "skip". Do not ask what the view is: knowing it biases your answer. If they
+   already gave it, do not ask; treat it as one option among the others.
+2. Give the evidence for and against each option, then your recommendation.
+3. Ask where they disagree. For each disagreement, name the fact or assumption
+   it rests on and how to check it. Do not concede without a new reason.
+
+**New to the user.** When a task depends on a concept, tool or part of the
+codebase that seems new to the user, ask: "learn it, or just get it done?" If
+they choose to learn, explain the concepts and point to the relevant code or
+docs, but let them reach the conclusion or write the key part. Then ask them to
+explain it back, and correct what they missed.
+
+**Everything else.** Decide it yourself. In your summary, name up to three
+choices the user might reasonably have made differently, each with the main
+alternative and why you rejected it. Leave this out when there were none.
+
 ## Tests
 
 Before fixing a bug, writing or changing a test, changing production code so a
