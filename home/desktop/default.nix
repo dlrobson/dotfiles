@@ -35,6 +35,7 @@ in
             extensions = [
               { id = "nngceckbapebfimnlniiiahkandclblb"; } # Bitwarden
               { id = "neebplgakaahbhdphmkckjjcegoiijjo"; } # Keepa
+              { id = "oignlnnkepbkpfeoajoodmjadeifphop"; } # Post Quantum Cryptography PQC Checker
               { id = "idpbkophnbfijcnlffdmmppgnncgappc"; } # Rakuten
               { id = "nffaoalbilbmmfgbnbgppjihopabppdk"; } # Video Speed Controller
             ];
