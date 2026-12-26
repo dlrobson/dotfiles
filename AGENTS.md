@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 ## Pins are consumed through `pins.nix`
 

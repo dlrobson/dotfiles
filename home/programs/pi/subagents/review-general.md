@@ -1,6 +1,6 @@
 ---
 name: review-general
-description: Reviews a change for logic defects, broken callers, duplication, comments that contradict the code, and violations of the repository's own rules, reporting each with file, line and severity. Read-only. Not for failures that leave no trace (review-silent), test coverage (review-tests), or duplication of a whole mechanism (review-approach). Launched by the reviewing-changes skill on every review.
+description: Reviews a change for logic defects, broken callers, duplication, comments that contradict or add nothing to the code, and violations of the repository's own rules, reporting each with file, line and severity. Read-only. Not for failures that leave no trace (review-silent), test coverage (review-tests), or duplication of a whole mechanism (review-approach). Launched by the reviewing-changes skill on every review.
 tools: read, grep, find, ls
 inheritProjectContext: true
 skills: reviewing-changes
@@ -28,13 +28,16 @@ What to look for, in priority order:
 4. **Duplication.** The change re-implements something the repository already
    has. Name the existing implementation. When the duplicate is a whole mechanism,
    `review-approach` judges that in its verdict, so leave it to that pass.
-5. **Comments that are wrong.** For each comment the change adds or edits, check
+5. **Comments that are wrong or unnecessary.** For each comment the change adds or edits, check
    each claim it makes against the code beside it. Report a comment that says
    something the code does not do, that names a flag, function, unit, or order that
    does not exist or is the other way round, or that describes the version of the
    code it replaced ("now uses X instead of Y", "this used to fail when…"). The
    reader has no previous version. The fix is to state the fact the code rests on,
-   or delete the comment.
+   or delete the comment. Also flag a comment or doc paragraph that could be
+   deleted without losing a non-obvious fact: one that restates the code,
+   repeats a nearby comment, or is longer than the fact it carries. Name the
+   shortest replacement or deletion.
 
 Not yours: test coverage, and simplifying code that already works. A failure that happens quietly — an error swallowed, a
 step skipped, an input dropped — is `review-silent`'s; one that fails loudly is

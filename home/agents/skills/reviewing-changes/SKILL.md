@@ -8,9 +8,10 @@ disable-model-invocation: true
 
 Up to four read-only passes over a change, run in parallel as subagents and
 merged into one report. Critical and Important findings are then checked by an
-independent verifier that tries to refute each; Suggestions and Outside-the-diff
-items are reported unverified and labelled so. The change is the unit of review;
-the repository is the evidence.
+independent verifier that tries to refute each, and the approach section's
+citations are checked mechanically; Suggestions and Outside-the-diff items are
+reported unverified and labelled so. The change is the unit of review; the
+repository is the evidence.
 
 One of the passes does not look for defects at all. It returns a verdict on the
 approach — whether this is the right solution to the problem stated, compared

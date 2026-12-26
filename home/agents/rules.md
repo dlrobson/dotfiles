@@ -2,7 +2,9 @@
 
 ## Shell
 The interactive shell is fish (`$SHELL` and `getent passwd` can both say bash).
-Snippets for the user are fish; commands you run yourself stay bash.
+Snippets for the user are fish, including variable assignments (`set`, not
+`VAR=...`), pipelines, and loops; commands you run yourself stay bash. Never
+put bash/POSIX syntax in a block the user is meant to paste unless they ask.
 
 ## Worktrees
 Ask before creating a worktree — `git worktree add`, a subagent's `worktree`
@@ -66,18 +68,18 @@ third is the signal.
 ## Comments
 
 A comment says why the code is the way it is: a constraint, an invariant, a
-non-obvious consequence, a rejected alternative stated as a fact. It does not
-restate what the code does; if a reader needs that, rename or extract until
-they don't. A doc comment on a public interface is the exception: it states
-the contract a caller relies on.
-
-A comment explains the code as it stands, to someone who never saw the previous
-version. Do not narrate the edit, or the request that prompted it, or refer to
-code that is gone — "now uses X instead of Y", "this used to fail when…",
-"switched from A because A deadlocks". That version belongs in the commit message.
+non-obvious consequence, or a rejected alternative stated as a fact. Add one
+only where deleting it would let a future reader make a mistake, and keep it to
+one line unless a second line prevents one. Omit a comment that restates the
+code, repeats a nearby comment, narrates the edit or the request that produced
+it, or describes a version that no longer exists. A public interface's doc
+comment states the contract instead.
 
 When the reason for the code is a comparison, state the underlying fact instead:
 `# xyz deadlocks on reentrant calls`, not `# switched away from xyz`.
 
-Test: if the repository were squashed into one initial commit, would the comment
-still be true and still make sense? If not, rewrite it or delete it.
+The same rule covers docs and READMEs: keep them terse and state the current
+fact, not the change that produced it.
+
+Test: if the repository were squashed into one initial commit, would the
+comment still be true and still make sense? If not, rewrite it or delete it.
