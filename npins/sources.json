@@ -48,9 +48,9 @@
       },
       "branch": "release-26.11",
       "submodules": false,
-      "revision": "91b1927140d224c4979590510998f3f2b144ba91",
-      "url": "https://github.com/NixOS/nixpkgs/archive/91b1927140d224c4979590510998f3f2b144ba91.tar.gz",
-      "hash": "sha256-Nnh3DS/G8vMzzA7QwroU6CWYIKMqugCUtP8gvPqAp/4="
+      "revision": "f4caba2834e20d59ad05599a46f9414382ce58e3",
+      "url": "https://github.com/NixOS/nixpkgs/archive/f4caba2834e20d59ad05599a46f9414382ce58e3.tar.gz",
+      "hash": "sha256-+QDJfC/09nJ7fL6s38cOylDGg+dYdhZeuczdxbyz6ak="
     },
     "nixpkgs-unstable": {
       "type": "Git",
@@ -61,9 +61,9 @@
       },
       "branch": "nixos-unstable",
       "submodules": false,
-      "revision": "cdaea047fcab9e534ffff5011e32872ec500665d",
-      "url": "https://github.com/NixOS/nixpkgs/archive/cdaea047fcab9e534ffff5011e32872ec500665d.tar.gz",
-      "hash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU="
+      "revision": "08188e72276848880a783b2a36619fe3766f3173",
+      "url": "https://github.com/NixOS/nixpkgs/archive/08188e72276848880a783b2a36619fe3766f3173.tar.gz",
+      "hash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY="
     },
     "paseo": {
       "type": "GitRelease",
