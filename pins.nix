@@ -16,7 +16,7 @@
 # Consume pins through this file:
 #
 #   sources = import ./pins.nix;
-#   (config.unstablePkgs.callPackage "${sources.paseo}/nix/package.nix" { })
+#   (config.unstablePkgs.callPackage "${sources.nixGL}/default.nix" { })
 #
 # It deliberately does not take a `pkgs` argument: a fixed-output derivation's
 # output path depends only on the pinned hash, not on which `pkgs` instantiates

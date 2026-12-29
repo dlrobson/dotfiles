@@ -5,71 +5,16 @@
   ...
 }:
 let
-  sources = import ../../pins.nix;
   cfg = config.paseo;
 
-  # The patched build, shared by every consumer — the NixOS server enables
-  # this module rather than carrying its own copy — for two reasons:
+  # Paseo comes from the stable nixpkgs pin. The local patches cover what
+  # nixpkgs' build does not:
   #
-  # 1. The node-pty native addon is missing from the traced output, so the
-  #    daemon dies at startup with "Failed to load native module: pty.node".
-  #    nft can't trace it (it's loaded via a runtime-computed path) and
-  #    upstream's scripts/trace-daemon.mjs pins it to the *root*
-  #    `node_modules/node-pty/prebuilds/<plat>/pty.node`, but npm nests
-  #    node-pty under packages/server/node_modules in this workspace, so the
-  #    glob matches nothing. Copy the nested package in ourselves — postInstall
-  #    runs before fixupPhase, so autoPatchelfHook still patches the addon.
-  # 2. Upstream builds its npm deps with fetchNpmDeps, a fixed-output
-  #    derivation that needs an output hash. That hash is unusable here: it
-  #    depends on the nixpkgs revision, and upstream's nix/npm-deps.hash is
-  #    only refreshed by a bot commit *after* the release tag is cut, so the
-  #    tagged hash is always stale. importNpmLock needs no output hash — it
-  #    fetches each package individually, verified by the integrity hashes in
-  #    package-lock.json — so bumping the paseo pin in npins is the only manual
-  #    step. Upstream's package.nix takes `buildNpmPackage` as an argument, so
-  #    wrap it to swap the dependency source rather than patch the derivation.
-
-  # npm requires an override to carry the same spec as the direct dependency it
-  # overrides, and rejects the pair otherwise:
-  #
-  #   Override for react-dom@file:/nix/store/… conflicts with direct dependency
-  #
-  # importNpmLock rewrites every direct dependency in package.json to a `file:`
-  # store path, so a package.json that also overrides one of its own
-  # dependencies can never install. paseo 0.14.0 does exactly that
-  # (devDependencies.react-dom and overrides.react-dom). The override's job —
-  # one version across the workspace — is already done by package-lock.json,
-  # whose every entry importNpmLock pins to a store path, so dropping the
-  # colliding overrides leaves the resolved graph unchanged.
-  npmPackage =
-    src:
-    let
-      package = lib.importJSON (src + "/package.json");
-      direct = lib.attrNames (
-        (package.dependencies or { })
-        // (package.devDependencies or { })
-        // (package.optionalDependencies or { })
-      );
-    in
-    package
-    // lib.optionalAttrs (package ? overrides) {
-      overrides = builtins.removeAttrs package.overrides direct;
-    };
-
-  # importNpmLock rewrites only the root package.json. A workspace manifest
-  # that declares a dependency as a tarball URL still makes npm fetch that URL
-  # even though the lock points the package at a store path, and npmConfigHook
-  # runs offline. Rewrite those specs to the resolved version so npm uses the
-  # lock entry.
-  workspaceUrlDeps = ''
-    node ${./paseo-workspace-url-deps.mjs}
-  '';
-
-  # Gorhom's public entry point omits the internal provider and layout constant
-  # used by SheetHostScope, so the app renders an undefined component and fails
-  # with React error #130. Both the daemon's bundled web UI and the desktop app
-  # are built from packages/app, and each derivation has its own `src`, so
-  # each takes the patch.
+  # - Gorhom's public entry point omits the internal provider and layout
+  #   constant used by SheetHostScope, so the app renders an undefined component
+  #   and fails with React error #130. Both the daemon's bundled web UI and the
+  #   desktop app are built from packages/app, and each derivation has its own
+  #   `src`, so each takes the patch.
   appPatches = [ ./patches/paseo-bottom-sheet-internal-imports.patch ];
 
   # Upstream can force Paseo tool injection off at launch (`--no-inject-mcp`)
@@ -87,64 +32,13 @@ let
   # wrapper's value when one is set. Only the desktop app runs main.ts.
   desktopPatches = [ ./patches/paseo-desktop-name-from-env.patch ];
 
-  # The lock without the optional platform binaries for other hosts, which
-  # importNpmLock would otherwise fetch and carry in `npmDeps`. See that file
-  # for the rule and why it needs no maintenance.
-  npmLock = config.unstablePkgs.callPackage ./paseo-npm-lock.nix { };
+  paseo = pkgs.paseo.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ appPatches ++ daemonPatches;
+  });
 
-  paseo =
-    (config.unstablePkgs.callPackage "${sources.paseo}/nix/package.nix" {
-      buildNpmPackage =
-        args:
-        config.unstablePkgs.buildNpmPackage (
-          args
-          // {
-            patches = (args.patches or [ ]) ++ appPatches ++ daemonPatches;
-            npmDeps = config.unstablePkgs.importNpmLock {
-              npmRoot = args.src;
-              package = npmPackage args.src;
-              packageLock = npmLock args.src;
-            };
-            inherit (config.unstablePkgs.importNpmLock) npmConfigHook;
-            postPatch = (args.postPatch or "") + workspaceUrlDeps;
-          }
-        );
-    }).overrideAttrs
-      (old: {
-        postInstall = (old.postInstall or "") + ''
-          while IFS= read -r src; do
-            rel="''${src#./}"
-            dest="$out/lib/paseo/$(dirname "$rel")/node-pty"
-            mkdir -p "$dest"
-            cp -a "$src/." "$dest/"
-          done < <(find . -type d -path "*/node_modules/node-pty")
-        '';
-      });
-
-  # The desktop app is a second upstream derivation (`nix/desktop-package.nix`)
-  # that inherits the daemon's `npmDeps`, so the dependency fetch is paid once.
-  # Two things differ from a plain `callPackage` of it:
-  #
-  # 1. It needs importNpmLock's `npmConfigHook` by hand. Its `npmDeps` comes
-  #    from the daemon (see above), but nixpkgs' default hook is the
-  #    fetchNpmDeps one, which does not understand a lockfile of store paths.
-  # 2. `buildVersion` is metadata only (the version Electron reports).
-  #    Upstream's flake derives it from `revCount`, which a npins pin does not
-  #    have, so pass the plain package version.
-  desktopPackage = config.unstablePkgs.callPackage "${sources.paseo}/nix/desktop-package.nix" {
-    inherit paseo;
-    buildVersion = paseo.version;
-    buildNpmPackage =
-      args:
-      config.unstablePkgs.buildNpmPackage (
-        args
-        // {
-          npmConfigHook = config.unstablePkgs.importNpmLock.npmConfigHook;
-          patches = (args.patches or [ ]) ++ appPatches ++ desktopPatches;
-          postPatch = (args.postPatch or "") + workspaceUrlDeps;
-        }
-      );
-  };
+  desktopPackage = pkgs.paseo.desktop.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ appPatches ++ desktopPatches;
+  });
 
   jsonFormat = pkgs.formats.json { };
 
@@ -215,7 +109,7 @@ in
     package = lib.mkOption {
       type = lib.types.package;
       default = paseo;
-      defaultText = lib.literalExpression "patched paseo built from the npins pin";
+      defaultText = lib.literalExpression "patched nixpkgs paseo";
       description = "Paseo package to run.";
     };
 
@@ -229,7 +123,7 @@ in
       package = lib.mkOption {
         type = lib.types.package;
         default = desktopPackage;
-        defaultText = lib.literalExpression "paseo-desktop built from the npins pin";
+        defaultText = lib.literalExpression "patched nixpkgs paseo-desktop";
         description = "Paseo desktop package to install.";
       };
     };

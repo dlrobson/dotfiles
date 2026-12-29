@@ -65,22 +65,6 @@
       "url": "https://github.com/NixOS/nixpkgs/archive/c4761e97a7a1219b83355ea42658cecc5f6d9b40.tar.gz",
       "hash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E="
     },
-    "paseo": {
-      "type": "GitRelease",
-      "repository": {
-        "type": "GitHub",
-        "owner": "getpaseo",
-        "repo": "paseo"
-      },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
-      "submodules": false,
-      "version": "v0.23.0",
-      "revision": "1860e9121076d2a449c457ff2d3f06e0e5107315",
-      "url": "https://api.github.com/repos/getpaseo/paseo/tarball/refs/tags/v0.23.0",
-      "hash": "sha256-oSQm7Tmn8EkexP179xF+vPX7qm5zAn72CaYisr+Kq+M="
-    },
     "pi-subagents": {
       "type": "GitRelease",
       "repository": {

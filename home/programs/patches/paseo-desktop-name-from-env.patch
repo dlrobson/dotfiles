@@ -1,7 +1,7 @@
 diff --git a/packages/desktop/src/main.ts b/packages/desktop/src/main.ts
 --- a/packages/desktop/src/main.ts
 +++ b/packages/desktop/src/main.ts
-@@ -348,7 +348,9 @@ if (electronFlags) {
+@@ -363,7 +363,9 @@ if (electronFlags) {
  
  if (process.platform === "linux") {
    // Keep the desktop/dock identity independent of the wrapped Electron filename.

@@ -134,13 +134,13 @@ in
     };
   };
 
-  # Exercises paseo.nix: the patched package, the user service, the
+  # Exercises paseo.nix: the patched nixpkgs packages, the user service, the
   # `0.0.0.0`-with-EnvironmentFile assertion's passing branch, the hostnames,
   # relay and web UI env, the git-identity wrapper, the SSH agent passthrough
   # and its `services.ssh-agent` assertion, the rendered settings JSON, and the
   # desktop (Electron) build. The desktop build is by far the expensive part of
-  # `run-tests` — and the point: nothing else catches upstream renaming
-  # `nix/desktop-package.nix` or adding a required argument to it.
+  # `run-tests` — and the point: nothing else catches a local patch no longer
+  # applying after a nixpkgs bump.
   paseo = {
     enable = true;
     listenAddress = "0.0.0.0";
