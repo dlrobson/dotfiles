@@ -156,6 +156,12 @@ in
   # Exercises claude.nix: the package, settings, skills and MCP server.
   claude.enable = true;
 
+  # Exercises bws.nix: the token-file wrapper.
+  bws = {
+    enable = true;
+    accessTokenFile = "/run/agenix/bws-agent-token";
+  };
+
   # Exercises the conditional `includes` block in git.nix.
   private.dir = "/nonexistent/nixos-config-private";
 }
