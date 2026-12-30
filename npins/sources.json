@@ -9,9 +9,9 @@
       },
       "branch": "release-26.11",
       "submodules": false,
-      "revision": "c122f642a321c80f75ddc9d0748c347c5c77b03c",
-      "url": "https://github.com/nix-community/home-manager/archive/c122f642a321c80f75ddc9d0748c347c5c77b03c.tar.gz",
-      "hash": "sha256-j0uGuRRORJIchOcBw1/06AR+0T2idoqSL1+RKg534Ok="
+      "revision": "aa0a6b14241f00d344e1a56a9992a61be71b335a",
+      "url": "https://github.com/nix-community/home-manager/archive/aa0a6b14241f00d344e1a56a9992a61be71b335a.tar.gz",
+      "hash": "sha256-XPuF1O8pJPhSQf6oWBFROy2AvwzpNk4UUcANKglFFGI="
     },
     "mblode-agent-skills": {
       "type": "Git",
@@ -22,9 +22,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "09d35021026cae7542b17d4df529a1a0b4ec3546",
-      "url": "https://github.com/mblode/agent-skills/archive/09d35021026cae7542b17d4df529a1a0b4ec3546.tar.gz",
-      "hash": "sha256-hbNkXwAVUSfd+zoV4qV8FjQb4E7w2IAcE2lySXIAV9A="
+      "revision": "a9b041ecba47e8ee8aef5e65697a38f999d80b85",
+      "url": "https://github.com/mblode/agent-skills/archive/a9b041ecba47e8ee8aef5e65697a38f999d80b85.tar.gz",
+      "hash": "sha256-TqDUewUULMWtJkiWAmT4BCjtE+s+w9Vu/M+T73PtX0o="
     },
     "nixGL": {
       "type": "Git",
@@ -48,9 +48,9 @@
       },
       "branch": "release-26.11",
       "submodules": false,
-      "revision": "8670a7101cdabc5ef51d0fff144b0c7d4fab8368",
-      "url": "https://github.com/NixOS/nixpkgs/archive/8670a7101cdabc5ef51d0fff144b0c7d4fab8368.tar.gz",
-      "hash": "sha256-Cf/ZS/KUZf6rGyyfaoYfYOkugJJbqZqrbmwTt2/dEpk="
+      "revision": "beced215e877c199937d3e9fa0f7481d9643c163",
+      "url": "https://github.com/NixOS/nixpkgs/archive/beced215e877c199937d3e9fa0f7481d9643c163.tar.gz",
+      "hash": "sha256-G29XdynU4XshYdijJOvvPfy+PUyTTRb3OhLIrrfd76Q="
     },
     "nixpkgs-unstable": {
       "type": "Git",
