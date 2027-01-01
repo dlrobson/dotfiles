@@ -9,9 +9,9 @@
       },
       "branch": "release-26.11",
       "submodules": false,
-      "revision": "aa0a6b14241f00d344e1a56a9992a61be71b335a",
-      "url": "https://github.com/nix-community/home-manager/archive/aa0a6b14241f00d344e1a56a9992a61be71b335a.tar.gz",
-      "hash": "sha256-XPuF1O8pJPhSQf6oWBFROy2AvwzpNk4UUcANKglFFGI="
+      "revision": "0a8b6a3c81b1f10d5a1647229df97e0fbf57a421",
+      "url": "https://github.com/nix-community/home-manager/archive/0a8b6a3c81b1f10d5a1647229df97e0fbf57a421.tar.gz",
+      "hash": "sha256-KfJZkyUMtOu1ktSzQ5/lIkfHbPC+oCgNRpyiIbhRy8c="
     },
     "mblode-agent-skills": {
       "type": "Git",
@@ -48,9 +48,9 @@
       },
       "branch": "release-26.11",
       "submodules": false,
-      "revision": "52146c0b585ae752489343b0fe4b32a12aebf073",
-      "url": "https://github.com/NixOS/nixpkgs/archive/52146c0b585ae752489343b0fe4b32a12aebf073.tar.gz",
-      "hash": "sha256-G6WKSoYrVKo/rVqprymYoor2xbLpjRqQda8H5vLvzoA="
+      "revision": "1dd64b2b154ac43d545b6e8033c570359f64f7fe",
+      "url": "https://github.com/NixOS/nixpkgs/archive/1dd64b2b154ac43d545b6e8033c570359f64f7fe.tar.gz",
+      "hash": "sha256-AvSYk05QwY3TyDsthkH7qMA2zupEPB7EnnmvnOwQHtw="
     },
     "nixpkgs-unstable": {
       "type": "Git",
