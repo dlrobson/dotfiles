@@ -162,6 +162,9 @@ in
     accessTokenFile = "/run/agenix/bws-agent-token";
   };
 
+  # Exercises gh.nix: the token-file wrapper.
+  gh.tokenFile = "/run/agenix/server/github-token";
+
   # Exercises the conditional `includes` block in git.nix.
   private.dir = "/nonexistent/nixos-config-private";
 }
